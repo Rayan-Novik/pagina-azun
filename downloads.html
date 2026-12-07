@@ -182,7 +182,7 @@
                 <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
                     <a href="#windows" class="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-2 transition-all">
                         <i data-lucide="monitor" class="w-3.5 h-3.5 text-blue-400"></i>
-                        <span>Windows (.exe) — 3 softwares</span>
+                        <span>Windows (.exe) — 4 softwares</span>
                     </a>
                     <a href="#android" class="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-2 transition-all">
                         <i data-lucide="smartphone" class="w-3.5 h-3.5 text-sky-400"></i>
@@ -201,13 +201,13 @@
                             </div>
                             <div>
                                 <h2 class="text-xl sm:text-2xl font-extrabold text-white">Softwares & Serviços Windows</h2>
-                                <p class="text-xs text-slate-400">Compatíveis com Windows 10 e Windows 11 (x64) — instalação rápida e segura</p>
+                                <p class="text-xs text-slate-400">Cada serviço roda de forma independente no services.msc — zero conflitos</p>
                             </div>
                         </div>
-                        <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-400">3 pacotes .EXE</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-400">4 pacotes .EXE</span>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                         <!-- ==========================================================
                              CARD 1: INSTALADOR WINDOWS (.EXE) - AZUN PDV CAIXA
@@ -352,7 +352,78 @@
                         </div>
 
                         <!-- ==========================================================
-                             CARD 3: AZUN SERVICE (SINCRONIZADOR & PONTE SMARTPOS)
+                             CARD 3: SMARTTEF SERVICE (SERVIÇO DEDICADO MAQUININHAS TEF)
+                             ========================================================== -->
+                        <div class="glow-card bg-slate-900/90 rounded-3xl p-6 border border-violet-500/35 transition-all duration-300 relative flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-8 -top-8 w-32 h-32 bg-violet-600/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                            <div>
+                                <div class="flex items-center gap-3.5 mb-5">
+                                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 p-3 flex items-center justify-center shadow-lg shadow-violet-600/25 border border-violet-400/40 shrink-0 text-white">
+                                        <i data-lucide="credit-card" class="w-7 h-7"></i>
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <h3 class="text-lg sm:text-xl font-bold text-white font-sans">SmartTefService</h3>
+                                            <span class="badge-new px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+                                                <i data-lucide="sparkles" class="w-3 h-3"></i> Novo v1.0
+                                            </span>
+                                        </div>
+                                        <div class="text-xs text-violet-400 font-mono mt-0.5">Serviço Dedicado SmartTEF / Point</div>
+                                    </div>
+                                </div>
+
+                                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">
+                                    Serviço Windows individual exclusivo para <strong>SmartTEF e maquininhas Mercado Pago Point</strong>. Roda isolado no <code>services.msc</code> (porta <code>18458</code>) com Webhook em tempo real via Socket.IO/SSE, sem depender do AzunService.
+                                </p>
+
+                                <div class="space-y-2 mb-5 text-xs text-slate-300">
+                                    <div class="flex items-start gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i>
+                                        <span><strong>100% Independente:</strong> Separado do AzunService e do AzunImpressora.</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i>
+                                        <span><strong>Webhook Realtime:</strong> Confirmação instantânea de PIX, Débito e Crédito via SSE.</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i>
+                                        <span><strong>Instalação em 2 Cliques:</strong> Registra <code>SmartTefService</code> automaticamente no Windows.</span>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2 p-2.5 rounded-2xl bg-slate-950/80 border border-slate-800 text-center mb-5">
+                                    <div>
+                                        <span class="block text-[10px] uppercase font-bold text-slate-500">Formato</span>
+                                        <span class="text-xs font-bold text-white font-mono">.EXE</span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[10px] uppercase font-bold text-slate-500">Tamanho</span>
+                                        <span class="text-xs font-bold text-white font-mono">10.8 MB</span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[10px] uppercase font-bold text-slate-500">Porta</span>
+                                        <span class="text-xs font-bold text-violet-400 font-mono">18458</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <a href="/downloads/SmartTefService.exe" download="SmartTefService.exe" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-xl shadow-violet-600/25 transition-all hover:scale-[1.02] active:scale-[0.98] group">
+                                    <i data-lucide="download" class="w-4 h-4 group-hover:-translate-y-0.5 transition-transform"></i>
+                                    <span>Baixar SmartTefService (.exe)</span>
+                                </a>
+                                <div class="flex items-center justify-between text-[11px] text-slate-400 mt-2.5 px-1">
+                                    <span class="font-mono text-slate-500">SmartTefService.exe</span>
+                                    <span class="text-violet-400 flex items-center gap-1 font-semibold">
+                                        <i data-lucide="zap" class="w-3.5 h-3.5"></i> TEF Dedicado
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ==========================================================
+                             CARD 4: AZUN SERVICE (SINCRONIZADOR OFFLINE/CLOUD DO PDV)
                              ========================================================== -->
                         <div class="glow-card bg-slate-900/90 rounded-3xl p-6 border border-slate-800 transition-all duration-300 relative flex flex-col justify-between overflow-hidden">
                             <div class="absolute -right-8 -top-8 w-32 h-32 bg-indigo-600/15 rounded-full blur-2xl pointer-events-none"></div>
@@ -366,29 +437,29 @@
                                         <div class="flex flex-wrap items-center gap-2">
                                             <h3 class="text-lg sm:text-xl font-bold text-white font-sans">Azun Service</h3>
                                             <span class="badge-verified px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
-                                                <i data-lucide="check" class="w-3 h-3"></i> v2.0
+                                                <i data-lucide="check" class="w-3 h-3"></i> v2.1
                                             </span>
                                         </div>
-                                        <div class="text-xs text-slate-400 font-mono mt-0.5">Sincronizador & SmartPOS</div>
+                                        <div class="text-xs text-slate-400 font-mono mt-0.5">Sincronizador PDV (services.msc)</div>
                                     </div>
                                 </div>
 
                                 <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">
-                                    Serviço Windows de retaguarda para <strong>sincronização contínua do banco local do PDV com a nuvem</strong>, retransmissão de contingência fiscal e ponte local para maquininhas SmartPOS / Point.
+                                    Serviço Windows exclusivo de retaguarda para <strong>sincronização contínua do banco local do PDV com a nuvem</strong>, cargas de produtos/preços e retransmissão de contingência fiscal via Named Pipe.
                                 </p>
 
                                 <div class="space-y-2 mb-5 text-xs text-slate-300">
                                     <div class="flex items-start gap-2">
                                         <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                                        <span><strong>Sync Automático:</strong> Atualiza produtos, estoque e vendas em segundo plano.</span>
+                                        <span><strong>Sync Dedicado:</strong> Atualiza produtos, estoque, mesas e vendas em segundo plano.</span>
                                     </div>
                                     <div class="flex items-start gap-2">
                                         <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                                        <span><strong>Ponte SmartPOS:</strong> Comunicação local rápida na porta <code>18456</code>.</span>
+                                        <span><strong>Comunicação Named Pipe:</strong> Ultraleve e isolado do SmartTEF e da Impressora.</span>
                                     </div>
                                     <div class="flex items-start gap-2">
                                         <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                                        <span><strong>Atualização Independente:</strong> Atualize o serviço sem reinstalar o PDV inteiro.</span>
+                                        <span><strong>Atualização Independente:</strong> Atualize o sincronizador sem reinstalar o PDV inteiro.</span>
                                     </div>
                                 </div>
 
@@ -399,11 +470,11 @@
                                     </div>
                                     <div>
                                         <span class="block text-[10px] uppercase font-bold text-slate-500">Tamanho</span>
-                                        <span class="text-xs font-bold text-white font-mono">11.1 MB</span>
+                                        <span class="text-xs font-bold text-white font-mono">10.6 MB</span>
                                     </div>
                                     <div>
-                                        <span class="block text-[10px] uppercase font-bold text-slate-500">Porta</span>
-                                        <span class="text-xs font-bold text-indigo-400 font-mono">18456</span>
+                                        <span class="block text-[10px] uppercase font-bold text-slate-500">Canal</span>
+                                        <span class="text-xs font-bold text-indigo-400 font-mono">Named Pipe</span>
                                     </div>
                                 </div>
                             </div>
@@ -416,7 +487,7 @@
                                 <div class="flex items-center justify-between text-[11px] text-slate-400 mt-2.5 px-1">
                                     <span class="font-mono text-slate-500">AzunService.exe</span>
                                     <span class="text-indigo-400 flex items-center gap-1 font-semibold">
-                                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Serviço Windows
+                                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync PDV
                                     </span>
                                 </div>
                             </div>
