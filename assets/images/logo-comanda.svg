@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="mpGrad" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B1EA"/>
+      <stop offset="55%" stop-color="#009EE3"/>
+      <stop offset="100%" stop-color="#006BB6"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#003E6B" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#mpGrad)"/>
+  <circle cx="420" cy="96" r="110" fill="#FFFFFF" fill-opacity="0.08"/>
+  <circle cx="96" cy="436" r="130" fill="#FFFFFF" fill-opacity="0.06"/>
+
+  <!-- Prancheta / Bloco de Comanda Digital -->
+  <g filter="url(#softShadow)">
+    <rect x="116" y="96" width="236" height="312" rx="36" fill="#FFFFFF"/>
+    <!-- Clipe superior -->
+    <rect x="184" y="76" width="100" height="38" rx="19" fill="#E0F4FF"/>
+    <circle cx="234" cy="95" r="8" fill="#009EE3"/>
+
+    <!-- Linhas de itens da comanda -->
+    <rect x="156" y="156" width="156" height="20" rx="10" fill="#009EE3" fill-opacity="0.22"/>
+    <rect x="156" y="156" width="96" height="20" rx="10" fill="#009EE3"/>
+
+    <rect x="156" y="204" width="140" height="18" rx="9" fill="#CBD5E1"/>
+    <rect x="156" y="246" width="112" height="18" rx="9" fill="#CBD5E1"/>
+    <rect x="156" y="288" width="84" height="18" rx="9" fill="#E2E8F0"/>
+
+    <!-- Linha de total -->
+    <path d="M156 340H268" stroke="#E2E8F0" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+    <rect x="156" y="358" width="76" height="18" rx="9" fill="#00A650"/>
+  </g>
+
+  <!-- Selo Circular de Confirmação / Sino de Serviço -->
+  <g filter="url(#softShadow)">
+    <circle cx="348" cy="348" r="82" fill="#00A650"/>
+    <circle cx="348" cy="348" r="70" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="5"/>
+    <path d="M312 350L336 374L386 322" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
