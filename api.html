@@ -1,192 +1,188 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documentação da API Azun - REST, Webhooks e Serviços Fiscais SEFAZ</title>
-    
-    <!-- Meta Tags SEO & Otimização para IAs -->
-    <meta name="description" content="Documentação técnica oficial das APIs REST da Azun Tecnologia. Endpoints livres para autoatendimento e cardápio digital, API pública v1 e v2 com x-api-key, sincronização offline de PDV e emissão fiscal NFC-e 65 e NF-e 55.">
-    <meta name="keywords" content="api pdv, api nfce, api nfe, api cardapio digital, api mesas, webhooks erp, api fiscal sefaz, azun api rest, integracao crm varejo">
-    <meta name="author" content="Azun Tecnologia">
-    <link rel="canonical" href="https://azuntecnologia.com.br/api.html">
-    <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Azun | Ligue loja virtual, totem e cardápio digital ao caixa</title>
+  <meta name="description" content="API REST da Azun para lojas virtuais, totens e cardápios digitais: catálogo, estoque, pedidos, frete, autoatendimento por QR Code, NFC-e/NF-e e webhooks. Com sandbox.">
+  <meta name="theme-color" content="#0b2a78">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Azun Tecnologia">
+  <link rel="canonical" href="https://azuntecnologia.com.br/api">
+  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="apple-touch-icon" href="/assets/images/logo.png">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        azun: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                            950: '#0b1329'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Consolas', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Azun">
+  <meta property="og:url" content="https://azuntecnologia.com.br/api">
+  <meta property="og:title" content="API Azun para desenvolvedores">
+  <meta property="og:description" content="Integre sua loja virtual, totem ou cardápio digital ao estoque, aos pedidos e à nota fiscal da loja.">
+  <meta property="og:image" content="https://azuntecnologia.com.br/assets/images/logo.png">
+  <meta name="twitter:card" content="summary">
 
-    <style>
-        .method-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.6875rem;
-            font-weight: 800;
-            padding: 0.2rem 0.55rem;
-            border-radius: 0.375rem;
-            letter-spacing: 0.04em;
-            display: inline-flex;
-            align-items: center;
-        }
-        .method-get { background: rgba(14, 165, 233, 0.15); color: #0284c7; border: 1px solid rgba(14, 165, 233, 0.3); }
-        .method-post { background: rgba(37, 99, 235, 0.15); color: #2563eb; border: 1px solid rgba(37, 99, 235, 0.3); }
-        .method-put { background: rgba(245, 158, 11, 0.15); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3); }
-        .method-delete { background: rgba(239, 68, 68, 0.15); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.3); }
-        
-        .code-pre {
-            background-color: #0b1329;
-            border: 1px solid #1e293b;
-            color: #e2e8f0;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8125rem;
-            line-height: 1.6;
-            border-radius: 0.75rem;
-            padding: 1rem;
-            overflow-x: auto;
-        }
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/azun.css">
 
-        .sidebar-link {
-            transition: all 0.15s ease-in-out;
-            font-size: 0.8125rem;
-            padding: 0.45rem 0.75rem;
-            border-radius: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            color: #64748b;
+  <!-- Tailwind por CDN só para os utilitários do conteúdo; cores e cantos mapeados para a marca, sem preflight -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          colors: {
+            slate: { 50: '#fffaf0', 100: '#f7f1e3', 200: '#ddd2b5', 300: '#c9bc98', 400: '#5b6070', 500: '#4a5163', 600: '#3a4152', 700: '#2a3142', 800: '#1c2538', 900: '#0d1424', 950: '#0d1424' },
+            blue: { 50: '#e8f3ff', 100: '#d6eaff', 200: '#a9d3ff', 300: '#6fb6ff', 400: '#2f98fd', 500: '#0084fb', 600: '#0067c7', 700: '#0058b3', 800: '#0b3f8a', 900: '#0b2a78', 950: '#081f5a' }
+          },
+          borderRadius: { DEFAULT: '0', sm: '0', md: '0', lg: '0', xl: '0', '2xl': '0' },
+          fontFamily: {
+            sans: ['Archivo', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace']
+          }
         }
-        .sidebar-link:hover {
-            color: #2563eb;
-            background: #f1f5f9;
-        }
-        .sidebar-link.active {
-            color: #1d4ed8;
-            background: #dbeafe;
-            font-weight: 700;
-        }
+      }
+    };
+  </script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/assets/js/azun.js"></script>
 
-        .api-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 1rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-            transition: all 0.2s ease-in-out;
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Documentação da API Azun",
+        "description": "API REST da Azun para lojas virtuais, totens e cardápios digitais: catálogo, estoque, pedidos, frete, autoatendimento por QR Code, NFC-e/NF-e e webhooks.",
+        "inLanguage": "pt-BR",
+        "url": "https://azuntecnologia.com.br/api",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://azuntecnologia.com.br/#organization",
+          "name": "Azun Tecnologia",
+          "url": "https://azuntecnologia.com.br/",
+          "logo": "https://azuntecnologia.com.br/assets/images/logo.png"
         }
-        .api-card:hover {
-            border-color: #cbd5e1;
-            box-shadow: 0 6px 20px -4px rgba(37, 99, 235, 0.08);
-        }
-
-        /* Scrollbar suave */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f8fafc; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    </style>
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://azuntecnologia.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "API", "item": "https://azuntecnologia.com.br/api" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
+<body class="tw-scope">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- ==========================================================================
-         BARRA SUPERIOR (HEADER DOCS)
-         ========================================================================== -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                
-                <!-- Logo & Breadcrumb -->
-                <div class="flex items-center gap-3">
-                    <a href="index.html" class="flex items-center gap-2.5 group" title="Voltar ao Site Oficial">
-                        <img src="assets/images/logo.png" alt="Azun Tecnologia" class="w-8 h-8 object-contain rounded-lg shadow-sm group-hover:scale-105 transition-transform">
-                        <span class="text-xl font-extrabold tracking-tight text-slate-900 font-sans">
-                            AZUN <span class="text-blue-600 text-xs font-mono font-bold ml-1 px-2 py-0.5 rounded bg-blue-50 border border-blue-200">API v2</span>
-                        </span>
-                    </a>
-                    <span class="text-slate-300 hidden sm:inline">/</span>
-                    <span class="text-xs font-semibold text-slate-500 hidden sm:inline">Documentação para Desenvolvedores</span>
-                </div>
+  <!-- ===== Barra de topo + cabeçalho (igual nas 3 páginas) ===== -->
+  <div class="topbar">
+    <div class="wrap">
+      <a href="https://wa.me/5592988389730?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20de%20integra%C3%A7%C3%A3o%20com%20a%20API%20da%20Azun." target="_blank" rel="noopener">
+        <i data-lucide="message-circle" aria-hidden="true" class="icon"></i>
+        <span class="topbar__long">Atendimento em Manaus pelo WhatsApp · (92) 98838-9730</span><span class="topbar__short">WhatsApp (92) 98838-9730</span>
+      </a>
+      <span class="topbar__place">Manaus - AM</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Azun, página inicial">
+        <img src="/assets/images/logo-96.png" width="40" height="40" alt="">
+        <span>
+          <span class="brand__name">Azun</span>
+          <span class="brand__tag">Caixa e gestão para o comércio</span>
+        </span>
+      </a>
+      <nav class="nav-main" aria-label="Principal">
+        <ul>
+          <li><a class="nav-link" href="/">Início</a></li>
+          <li><a class="nav-link" href="/#dia-da-loja">Como funciona</a></li>
+          <li><a class="nav-link" href="/#sistema">Apps</a></li>
+          <li><a class="nav-link" href="/#planos">Planos</a></li>
+          <li><a class="nav-link" href="/downloads">Downloads</a></li>
+          <li><a class="nav-link" href="/api" aria-current="page">API</a></li>
+        </ul>
+        <a class="btn btn--ink btn--sm nav-cta" href="https://wa.me/5592988389730?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20de%20integra%C3%A7%C3%A3o%20com%20a%20API%20da%20Azun." target="_blank" rel="noopener">
+          <i data-lucide="message-circle" aria-hidden="true"></i> Chamar no WhatsApp
+        </a>
+      </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span></span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+  <nav class="mmenu" id="mobile-menu" aria-label="Menu do celular" hidden>
+    <div class="mmenu__top">
+      <span class="brand__name">Azun</span>
+      <button type="button" class="mmenu__close">Fechar</button>
+    </div>
+    <ul>
+      <li><a class="mmenu__link" href="/">Início <span aria-hidden="true">→</span></a></li>
+      <li><a class="mmenu__link" href="/#dia-da-loja">Como funciona <span aria-hidden="true">→</span></a></li>
+      <li><a class="mmenu__link" href="/#sistema">Apps <span aria-hidden="true">→</span></a></li>
+      <li><a class="mmenu__link" href="/#planos">Planos <span aria-hidden="true">→</span></a></li>
+      <li><a class="mmenu__link" href="/downloads">Downloads <span aria-hidden="true">→</span></a></li>
+      <li><a class="mmenu__link" href="/api" aria-current="page">API <span aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="mmenu__foot">
+      <a class="btn btn--ink btn--lg" href="https://wa.me/5592988389730?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20de%20integra%C3%A7%C3%A3o%20com%20a%20API%20da%20Azun." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn btn--olho btn--lg" href="/downloads">Baixar grátis</a>
+    </div>
+  </nav>
 
-                <!-- Campo de Pesquisa Rápida & Links -->
-                <div class="flex items-center gap-3">
-                    <div class="relative hidden md:block w-72">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="apiSearchInput" placeholder="Buscar endpoint, rota ou método..." class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 bg-slate-50 text-slate-900 placeholder-slate-400">
-                    </div>
-
-                    <a href="https://backcore.azun.com.br/api/pdv/health" target="_blank" class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold font-mono" title="Testar Health Check no Servidor Principal">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>API Online</span>
-                    </a>
-
-                    <a href="index.html" class="px-4 py-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5 border border-slate-200">
-                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                        <span>Voltar ao Site</span>
-                    </a>
-
-                    <a href="index.html#downloads" class="px-4 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-all shadow-sm flex items-center gap-1.5">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                        <span>Instalador PDV</span>
-                    </a>
-                </div>
-
-            </div>
+  <main id="conteudo" tabindex="-1">
+    <!-- ===== HERO DA API ===== -->
+    <section class="api-hero surface-anil" data-hero aria-labelledby="api-title">
+      <div class="wrap">
+        <div class="api-hero__inner">
+          <div class="hero__stamp" data-hero-stamp>
+            <span class="label">API para desenvolvedores</span>
+            <span class="label label--paper">REST · JSON · Webhooks</span>
+          </div>
+          <h1 id="api-title" class="display h-xl" data-kinetic>Seu site, seu totem, seu cardápio. <span class="hl">Ligados ao caixa da loja.</span></h1>
+          <p class="lead" data-hero-sub>Uma API REST em JSON para ler o catálogo, atualizar estoque, criar pedidos e emitir nota pela mesma loja que vende no balcão.</p>
+          <div class="btn-row mt-3" data-hero-cta>
+            <a class="btn btn--olho btn--lg" href="#autenticacao">Começar pela autenticação</a>
+            <a class="btn btn--ink btn--lg" href="https://backcore.azun.com.br/api/pdv/health" target="_blank" rel="noopener">Ver status da API</a>
+          </div>
+          <p class="api-hero__base">Base: https://backcore.azun.com.br/api · Produção e sandbox</p>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <!-- ==========================================================================
-         LAYOUT PRINCIPAL COM SIDEBAR LATERAL E ÁREA DE CONTEÚDO
-         ========================================================================== -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- SIDEBAR LATERAL (NAVEGAÇÃO POR CATEGORIAS) -->
-            <aside class="lg:col-span-3 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] overflow-y-auto pr-0 lg:pr-2">
-                
-                <!-- Botão Toggle de Navegação no Mobile -->
-                <button type="button" id="toggleApiMobileNav" class="lg:hidden w-full py-2.5 px-4 bg-white border border-slate-200 rounded-xl font-bold text-xs text-slate-700 flex items-center justify-between shadow-xs mb-3">
-                    <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-blue-600"></i> Navegação & Endpoints</span>
-                    <i data-lucide="chevron-down" id="apiMobileNavChevron" class="w-4 h-4 text-slate-400 transition-transform"></i>
-                </button>
+    <section class="api-why" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 id="why-title" class="display h-md">Por que integrar</h2>
+        <p>Quando o pedido do site, do totem ou do QR Code da mesa entra direto na Azun, ele baixa o mesmo estoque do balcão, imprime na mesma cozinha e gera a mesma nota. Você não mantém duas listas de produtos nem digita pedido de novo. Para o lojista, é um caixa só. Para você, é uma integração que o cliente entende.</p>
+      </div>
+    </section>
 
-                <div id="apiSidebarContent" class="hidden lg:block space-y-6">
-                
-                <!-- 1. Guia Rápido -->
+    <div class="wrap api-layout">
+      <!-- Barra lateral: seções e endpoints -->
+      <aside class="api-side" aria-label="Navegação da documentação">
+        <button type="button" class="api-side__toggle" aria-expanded="false" aria-controls="api-side-list">
+          <span>Seções e endpoints</span><i data-lucide="chevron-down" aria-hidden="true"></i>
+        </button>
+        <nav class="api-side__list" id="api-side-list" aria-label="Seções e endpoints">
+          <div class="api-search">
+            <label class="api-side__h" for="api-search">Buscar endpoint</label>
+            <input id="api-search" type="search" placeholder="rota, método ou nome" autocomplete="off">
+            <p class="api-search__empty" id="api-search-empty" role="status"></p>
+          </div>
+          <!-- 1. Guia Rápido -->
                 <div>
-                    <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-2">Visão Geral</h4>
-                    <nav class="space-y-1">
-                        <a href="#intro" class="sidebar-link active">
+                    <p class="api-side__h">Visão Geral</p>
+                    <div class="api-side__group">
+                        <a href="#intro" class="sidebar-link">
                             <span>Introdução & Arquitetura</span>
                         </a>
                         <a href="#autenticacao" class="sidebar-link">
@@ -195,16 +191,16 @@
                         <a href="#respostas" class="sidebar-link">
                             <span>Status Codes & Erros</span>
                         </a>
-                    </nav>
+                    </div>
                 </div>
 
                 <!-- 2. APIs Livres & Públicas -->
                 <div>
                     <div class="flex items-center justify-between mb-2 px-2">
-                        <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">APIs Livres & Abertas</h4>
+                        <p class="api-side__h">APIs Livres & Abertas</p>
                         <span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Sem Chave</span>
                     </div>
-                    <nav class="space-y-1">
+                    <div class="api-side__group">
                         <a href="#endpoint-health" class="sidebar-link">
                             <span class="truncate">Health Check</span>
                             <span class="method-badge method-get">GET</span>
@@ -249,16 +245,16 @@
                             <span class="truncate">Chaves Públicas Gateways</span>
                             <span class="method-badge method-get">GET</span>
                         </a>
-                    </nav>
+                    </div>
                 </div>
 
                 <!-- 3. API Pública de Integração (v1 & v2) -->
                 <div>
                     <div class="flex items-center justify-between mb-2 px-2">
-                        <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Integração Externa</h4>
+                        <p class="api-side__h">Integração Externa</p>
                         <span class="text-[9px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">x-api-key</span>
                     </div>
-                    <nav class="space-y-1">
+                    <div class="api-side__group">
                         <a href="#endpoint-v1-produtos-get" class="sidebar-link">
                             <span class="truncate">Listar Produtos v1</span>
                             <span class="method-badge method-get">GET</span>
@@ -295,13 +291,13 @@
                             <span class="truncate">Gerar Pedido v2</span>
                             <span class="method-badge method-post">POST</span>
                         </a>
-                    </nav>
+                    </div>
                 </div>
 
                 <!-- 4. PDV & Sincronização Híbrida -->
                 <div>
-                    <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-2">PDV & Sincronização</h4>
-                    <nav class="space-y-1">
+                    <p class="api-side__h">PDV & Sincronização</p>
+                    <div class="api-side__group">
                         <a href="#endpoint-pdv-sync" class="sidebar-link">
                             <span class="truncate">Carga Sync Caixa</span>
                             <span class="method-badge method-get">GET</span>
@@ -314,13 +310,13 @@
                             <span class="truncate">Vincular Terminal</span>
                             <span class="method-badge method-post">POST</span>
                         </a>
-                    </nav>
+                    </div>
                 </div>
 
                 <!-- 5. Serviços Fiscais SEFAZ -->
                 <div>
-                    <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-2">Motor Fiscal SEFAZ</h4>
-                    <nav class="space-y-1">
+                    <p class="api-side__h">Motor Fiscal SEFAZ</p>
+                    <div class="api-side__group">
                         <a href="#endpoint-fiscal-nfce" class="sidebar-link">
                             <span class="truncate">Emissão NFC-e 65</span>
                             <span class="method-badge method-post">POST</span>
@@ -341,13 +337,13 @@
                             <span class="truncate">Importação XML</span>
                             <span class="method-badge method-post">POST</span>
                         </a>
-                    </nav>
+                    </div>
                 </div>
 
                 <!-- 6. Webhooks -->
                 <div>
-                    <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 px-2">Webhooks</h4>
-                    <nav class="space-y-1">
+                    <p class="api-side__h">Webhooks</p>
+                    <div class="api-side__group">
                         <a href="#endpoint-webhooks-config" class="sidebar-link">
                             <span class="truncate">Configurar Notificação</span>
                             <span class="method-badge method-post">POST</span>
@@ -356,55 +352,53 @@
                             <span class="truncate">Recebimento Gateways</span>
                             <span class="method-badge method-post">POST</span>
                         </a>
-                    </nav>
+                    </div>
                 </div>
+        </nav>
+      </aside>
 
-                </div><!-- fim apiSidebarContent -->
-            </aside>
-
-            <!-- CONTEÚDO PRINCIPAL (DOCUMENTAÇÃO DOS ENDPOINTS) -->
-            <main class="lg:col-span-9 space-y-12">
-                
-                <!-- ==========================================================
+      <!-- Conteúdo da referência -->
+      <div class="api-doc">
+        <!-- ==========================================================
                      SEÇÃO 1: INTRODUÇÃO & ARQUITETURA
                      ========================================================== -->
-                <section id="intro" class="scroll-mt-24">
-                    <div class="mb-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold">
-                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-                        <span>Azun REST API v2.0 • Verificada no Backend Principal</span>
-                    </div>
-                    <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
-                        Ecossistema de APIs & Serviços REST Azun
-                    </h1>
-                    <p class="text-slate-600 leading-relaxed text-sm mb-6">
-                        A plataforma Azun disponibiliza um conjunto abrangente de APIs RESTful estruturadas para conectar lojas virtuais, terminais de ponto de venda desktop em C++, totens de autoatendimento, cardápios digitais via QR Code, rastreadores de motoboys e motores fiscais da SEFAZ estadual.
-                    </p>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
-                            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Servidor Base Principal</div>
-                            <div class="text-sm font-mono font-bold text-blue-600">https://backcore.azun.com.br/api</div>
-                            <div class="text-xs text-slate-500 mt-1">Gateway unificado do ERP & PDV</div>
+                <section id="intro">
+                    <span class="label label--ink">Introdução</span>
+                    <h2 class="mt-2">Como a API está organizada</h2>
+                    <p class="mt-2">A API da Azun atende quem constrói em volta da loja: loja virtual, totem de autoatendimento, cardápio digital por QR Code, app de entregas. As respostas são em JSON e todas as rotas partem de <code class="font-mono font-bold">https://backcore.azun.com.br/api</code>.</p>
+                    <div class="api-tiles mt-3">
+                        <div class="api-tile">
+                            <p class="meta">Servidor base</p>
+                            <p class="api-tile__v">https://backcore.azun.com.br/api</p>
+                            <p class="text-xs mt-1">Mesmo servidor do painel e do caixa</p>
                         </div>
-                        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
-                            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Formato Padrão</div>
-                            <div class="text-sm font-mono font-bold text-slate-900">JSON (application/json)</div>
-                            <div class="text-xs text-slate-500 mt-1">Respostas tipadas e seguras</div>
+                        <div class="api-tile">
+                            <p class="meta">Formato</p>
+                            <p class="api-tile__v">JSON (application/json)</p>
+                            <p class="text-xs mt-1">Entrada e saída em JSON</p>
                         </div>
-                        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
-                            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Ambientes</div>
-                            <div class="text-sm font-mono font-bold text-emerald-600">Produção & Sandbox</div>
-                            <div class="text-xs text-slate-500 mt-1">Header x-sandbox: true</div>
+                        <div class="api-tile">
+                            <p class="meta">Ambientes</p>
+                            <p class="api-tile__v">Produção e sandbox</p>
+                            <p class="text-xs mt-1">Cabeçalho x-sandbox: true</p>
                         </div>
                     </div>
+                    <h3 class="mt-3">Caminho sugerido</h3>
+                    <ol class="api-steps mt-2">
+                        <li>Peça ao lojista uma chave de teste no painel (tela de chaves de API).</li>
+                        <li>Leia o catálogo e calcule o frete.</li>
+                        <li>Crie o pedido e receba os eventos pelo webhook.</li>
+                        <li>Troque para a chave de produção.</li>
+                    </ol>
+                    <p class="mt-3">Dúvida de integração? Fale com o time pelo <a href="https://wa.me/5592988389730?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20de%20integra%C3%A7%C3%A3o%20com%20a%20API%20da%20Azun." target="_blank" rel="noopener">WhatsApp (92) 98838-9730</a>.</p>
                 </section>
 
                 <!-- ==========================================================
                      SEÇÃO 2: AUTENTICAÇÃO & CABEÇALHOS
                      ========================================================== -->
-                <section id="autenticacao" class="scroll-mt-24 pt-6 border-t border-slate-200">
+                <section id="autenticacao" class="scroll-mt-24">
                     <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-                        <i data-lucide="key" class="w-5 h-5 text-blue-600"></i>
+                        
                         <span>Autenticação e Cabeçalhos Obrigatórios</span>
                     </h2>
                     <p class="text-slate-600 text-sm mb-4">
@@ -444,22 +438,20 @@
                     </div>
 
                     <!-- Exemplo de Cabeçalhos em cURL -->
-                    <div class="code-pre">
-<span class="text-slate-400"># Exemplo de Cabeçalhos para API Pública com Chave:</span>
+                    <div class="code-block"><pre class="code-pre"><code><span class="text-slate-400"># Exemplo de Cabeçalhos para API Pública com Chave:</span>
 curl -X GET "https://backcore.azun.com.br/api/v1/produtos?pagina=1&limite=50" \
-  -H "x-api-key: sk_live_9a8b7c6d5e4f3a2b1c" \
+  -H "x-api-key: sk_live_SUA_CHAVE_AQUI" \
   -H "Content-Type: application/json"
 
 <span class="text-slate-400"># Exemplo de Cabeçalhos para APIs Livres com Identificação de Loja:</span>
 curl -X GET "https://backcore.azun.com.br/api/produtos" \
-  -H "x-tenant-id: 1"
-                    </div>
+  -H "x-tenant-id: 1"</code></pre></div>
                 </section>
 
                 <!-- ==========================================================
                      SEÇÃO 3: APIS LIVRES & PÚBLICAS
                      ========================================================== -->
-                <section id="apis-livres" class="scroll-mt-24 pt-6 border-t border-slate-200">
+                <section id="apis-livres" class="scroll-mt-24">
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider font-mono">Categoria Especial</span>
@@ -476,30 +468,28 @@ curl -X GET "https://backcore.azun.com.br/api/produtos" \
                     <div class="space-y-6">
 
                         <!-- 1. Health Check -->
-                        <div id="endpoint-health" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-health" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
                                     <span class="font-mono font-bold text-sm text-slate-900">/api/pdv/health</span>
                                 </div>
-                                <span class="text-xs font-mono font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">200 OK • 0ms</span>
+                                <span class="text-xs font-mono font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">200 OK</span>
                             </div>
                             <h3 class="text-base font-bold text-slate-900 mb-1">Health Check & Status do Servidor Principal</h3>
                             <p class="text-xs text-slate-500 mb-4">
                                 Rota pública ultrarrápida usada pelo <code class="font-mono">AzunPDV.exe</code> e sistemas de monitoramento para testar conectividade e latência.
                             </p>
-                            <div class="code-pre mb-3">curl -X GET "https://backcore.azun.com.br/api/pdv/health"</div>
-                            <div class="code-pre text-emerald-400">
-{
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/pdv/health"</code></pre></div>
+                            <div class="code-block"><pre class="code-pre is-response"><code>{
   "status": "OK",
   "online": true,
   "timestamp": "2026-10-26T18:47:46.397Z"
-}
-                            </div>
+}</code></pre></div>
                         </div>
 
                         <!-- 2. Catálogo Aberto de Produtos -->
-                        <div id="endpoint-produtos-livres" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-produtos-livres" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -511,9 +501,8 @@ curl -X GET "https://backcore.azun.com.br/api/produtos" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Retorna a lista completa de produtos ativos da loja, incluindo preços, saldo em estoque, imagens, categorias e marcas.
                             </p>
-                            <div class="code-pre mb-3">curl -X GET "https://backcore.azun.com.br/api/produtos" -H "x-tenant-id: 1"</div>
-                            <div class="code-pre text-emerald-400">
-[
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/produtos" -H "x-tenant-id: 1"</code></pre></div>
+                            <div class="code-block"><pre class="code-pre is-response"><code>[
   {
     "id_produto": 265,
     "nome": "Macarrão Santa Amália 500G Sêmola Parafuso",
@@ -523,12 +512,11 @@ curl -X GET "https://backcore.azun.com.br/api/produtos" \
     "categoria": "Alimentos",
     "imagem_url": "https://azuntecnologia.com.br/uploads/macarrao.jpg"
   }
-]
-                            </div>
+]</code></pre></div>
                         </div>
 
                         <!-- 3. Busca Aberta de Produtos -->
-                        <div id="endpoint-busca-produtos" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-busca-produtos" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -540,11 +528,11 @@ curl -X GET "https://backcore.azun.com.br/api/produtos" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Busca direta de itens por código de barras, SKU ou correspondência parcial de nome. Suporta leitura via scanner laser ou digitação.
                             </p>
-                            <div class="code-pre mb-3">curl -X GET "https://backcore.azun.com.br/api/produtos/busca?keyword=7891234567890" -H "x-tenant-id: 1"</div>
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/produtos/busca?keyword=7891234567890" -H "x-tenant-id: 1"</code></pre></div>
                         </div>
 
                         <!-- 4. Cardápio Digital de Autoatendimento -->
-                        <div id="endpoint-autoatendimento-produtos" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-autoatendimento-produtos" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -556,11 +544,11 @@ curl -X GET "https://backcore.azun.com.br/api/produtos" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Carrega itens disponíveis para consumo local em restaurantes, cafeterias e bares, organizados por grupos de produção (Cozinha / Bar / Sobremesas).
                             </p>
-                            <div class="code-pre mb-3">curl -X GET "https://backcore.azun.com.br/api/autoatendimento/produtos" -H "x-tenant-id: 1"</div>
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/autoatendimento/produtos" -H "x-tenant-id: 1"</code></pre></div>
                         </div>
 
                         <!-- 5. Consumo e Status de Mesa via QR Code -->
-                        <div id="endpoint-autoatendimento-mesa" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-autoatendimento-mesa" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -572,9 +560,8 @@ curl -X GET "https://backcore.azun.com.br/api/produtos" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Permite ao cliente escanear o QR Code fixado na mesa física e ver em tempo real todos os itens consumidos, valor parcial e status de preparo.
                             </p>
-                            <div class="code-pre mb-3">curl -X GET "https://backcore.azun.com.br/api/autoatendimento/m/MS-TOKEN-MESA-05"</div>
-                            <div class="code-pre text-emerald-400">
-{
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/autoatendimento/m/MS-TOKEN-MESA-05"</code></pre></div>
+                            <div class="code-block"><pre class="code-pre is-response"><code>{
   "sucesso": true,
   "mesa": { "id_mesa": 5, "numero": "05", "status": "OCUPADA" },
   "comanda": {
@@ -584,12 +571,11 @@ curl -X GET "https://backcore.azun.com.br/api/produtos" \
       { "id_produto": 265, "nome": "Macarrão Santa Amália", "quantidade": 1, "preco_unitario": 4.50 }
     ]
   }
-}
-                            </div>
+}</code></pre></div>
                         </div>
 
                         <!-- 6. Envio de Pedido pelo Cliente na Mesa -->
-                        <div id="endpoint-autoatendimento-pedir" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-autoatendimento-pedir" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -601,19 +587,17 @@ curl -X GET "https://backcore.azun.com.br/api/produtos" \
                             <p class="text-xs text-slate-500 mb-4">
                                 O cliente adiciona itens ao carrinho no celular e dispara o pedido diretamente para a impressora ou tela KDS da cozinha.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X POST "https://backcore.azun.com.br/api/autoatendimento/m/MS-TOKEN-MESA-05/pedir" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X POST "https://backcore.azun.com.br/api/autoatendimento/m/MS-TOKEN-MESA-05/pedir" \
   -H "Content-Type: application/json" \
   -d '{
     "itens": [
       { "id_produto": 265, "quantidade": 2, "observacao": "Sem cebola" }
     ]
-  }'
-                            </div>
+  }'</code></pre></div>
                         </div>
 
                         <!-- 7. Geração Livre de PIX para Pagamento na Mesa -->
-                        <div id="endpoint-autoatendimento-pix" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-autoatendimento-pix" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -625,13 +609,11 @@ curl -X POST "https://backcore.azun.com.br/api/autoatendimento/m/MS-TOKEN-MESA-0
                             <p class="text-xs text-slate-500 mb-4">
                                 Gera a chave Copia e Cola e o QR Code PIX para o cliente pagar a comanda sem precisar esperar o garçom com a maquininha.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X POST "https://backcore.azun.com.br/api/autoatendimento/m/MS-TOKEN-MESA-05/pagar-pix"
-                            </div>
+                            <div class="code-block"><pre class="code-pre"><code>curl -X POST "https://backcore.azun.com.br/api/autoatendimento/m/MS-TOKEN-MESA-05/pagar-pix"</code></pre></div>
                         </div>
 
                         <!-- 8. Link Livre de Entrega para Motoboys -->
-                        <div id="endpoint-driver-link" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-driver-link" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -643,11 +625,11 @@ curl -X POST "https://backcore.azun.com.br/api/autoatendimento/m/MS-TOKEN-MESA-0
                             <p class="text-xs text-slate-500 mb-4">
                                 Rota aberta que exibe ao motorista o endereço de entrega, trajeto no Google Maps/Waze, telefone do cliente e botão de ligar.
                             </p>
-                            <div class="code-pre mb-3">curl -X GET "https://backcore.azun.com.br/api/pedidos/driver-link/DRV-TOKEN-789"</div>
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/pedidos/driver-link/DRV-TOKEN-789"</code></pre></div>
                         </div>
 
                         <!-- 9. Confirmação de Entrega com PIN -->
-                        <div id="endpoint-driver-confirm" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-driver-confirm" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -659,18 +641,16 @@ curl -X POST "https://backcore.azun.com.br/api/autoatendimento/m/MS-TOKEN-MESA-0
                             <p class="text-xs text-slate-500 mb-4">
                                 Valida o PIN de 4 dígitos informado pelo cliente no ato do recebimento e finaliza a corrida de entrega no ERP.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X POST "https://backcore.azun.com.br/api/pedidos/driver-confirm" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X POST "https://backcore.azun.com.br/api/pedidos/driver-confirm" \
   -H "Content-Type: application/json" \
   -d '{
     "driver_token": "DRV-TOKEN-789",
     "delivery_pin": "4821"
-  }'
-                            </div>
+  }'</code></pre></div>
                         </div>
 
                         <!-- 10. GPS do Entregador em Tempo Real -->
-                        <div id="endpoint-driver-gps" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-driver-gps" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-put">PUT</span>
@@ -682,15 +662,13 @@ curl -X POST "https://backcore.azun.com.br/api/pedidos/driver-confirm" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Recebe a latitude e longitude do navegador do motoboy a cada 10 segundos para desenhar o trajeto no mapa do cliente.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X PUT "https://backcore.azun.com.br/api/pedidos/driver-location/DRV-TOKEN-789" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X PUT "https://backcore.azun.com.br/api/pedidos/driver-location/DRV-TOKEN-789" \
   -H "Content-Type: application/json" \
-  -d '{ "lat": -3.119028, "lng": -60.021731 }'
-                            </div>
+  -d '{ "lat": -3.119028, "lng": -60.021731 }'</code></pre></div>
                         </div>
 
                         <!-- 11. Chaves Públicas para Checkout -->
-                        <div id="endpoint-public-keys" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-public-keys" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -702,7 +680,7 @@ curl -X PUT "https://backcore.azun.com.br/api/pedidos/driver-location/DRV-TOKEN-
                             <p class="text-xs text-slate-500 mb-4">
                                 Retorna com segurança as Public Keys (Mercado Pago, Stripe, etc.) para inicialização do checkout sem expor credenciais secretas.
                             </p>
-                            <div class="code-pre mb-3">curl -X GET "https://backcore.azun.com.br/api/public-keys" -H "x-tenant-id: 1"</div>
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/public-keys" -H "x-tenant-id: 1"</code></pre></div>
                         </div>
 
                     </div>
@@ -711,7 +689,7 @@ curl -X PUT "https://backcore.azun.com.br/api/pedidos/driver-location/DRV-TOKEN-
                 <!-- ==========================================================
                      SEÇÃO 4: API V1 & V2 DE INTEGRAÇÃO (COM X-API-KEY)
                      ========================================================== -->
-                <section id="api-integracao" class="scroll-mt-24 pt-6 border-t border-slate-200">
+                <section id="api-integracao" class="scroll-mt-24">
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <span class="text-xs font-bold text-blue-600 uppercase tracking-wider font-mono">Integração ERP / CRM</span>
@@ -728,7 +706,7 @@ curl -X PUT "https://backcore.azun.com.br/api/pedidos/driver-location/DRV-TOKEN-
                     <div class="space-y-6">
 
                         <!-- GET /api/v1/produtos -->
-                        <div id="endpoint-v1-produtos-get" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-v1-produtos-get" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -740,12 +718,9 @@ curl -X PUT "https://backcore.azun.com.br/api/pedidos/driver-location/DRV-TOKEN-
                             <p class="text-xs text-slate-500 mb-4">
                                 Busca paginada segura com limitador automático de até 100 itens para proteger o banco de dados. Suporta identificador externo (<code class="font-mono">id_externo</code>).
                             </p>
-                            <div class="code-pre mb-3">
-curl -X GET "https://backcore.azun.com.br/api/v1/produtos?pagina=1&limite=50" \
-  -H "x-api-key: sk_live_suachaveaqui"
-                            </div>
-                            <div class="code-pre text-emerald-400">
-{
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/v1/produtos?pagina=1&limite=50" \
+  -H "x-api-key: sk_live_SUA_CHAVE_AQUI"</code></pre></div>
+                            <div class="code-block"><pre class="code-pre is-response"><code>{
   "sucesso": true,
   "sandbox": false,
   "paginacao": {
@@ -764,12 +739,11 @@ curl -X GET "https://backcore.azun.com.br/api/v1/produtos?pagina=1&limite=50" \
       "id_externo": "EXT-PROD-998"
     }
   ]
-}
-                            </div>
+}</code></pre></div>
                         </div>
 
                         <!-- POST /api/v1/produtos -->
-                        <div id="endpoint-v1-produtos-post" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-v1-produtos-post" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -781,9 +755,8 @@ curl -X GET "https://backcore.azun.com.br/api/v1/produtos?pagina=1&limite=50" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Cadastra produtos vindos de outros sistemas. Suporta modo Sandbox (<code class="font-mono">x-sandbox: true</code>) que valida a regra de negócio sem gravar no banco de produção.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X POST "https://backcore.azun.com.br/api/v1/produtos" \
-  -H "x-api-key: sk_live_suachaveaqui" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X POST "https://backcore.azun.com.br/api/v1/produtos" \
+  -H "x-api-key: sk_live_SUA_CHAVE_AQUI" \
   -H "Content-Type: application/json" \
   -d '{
     "nome": "Coca-Cola Lata 350ml",
@@ -793,12 +766,11 @@ curl -X POST "https://backcore.azun.com.br/api/v1/produtos" \
     "peso": 0.35,
     "ativo": true,
     "id_externo": "CRM-BEB-01"
-  }'
-                            </div>
+  }'</code></pre></div>
                         </div>
 
                         <!-- PUT /api/v1/produtos/:id/estoque -->
-                        <div id="endpoint-v1-estoque" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-v1-estoque" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-put">PUT</span>
@@ -810,16 +782,14 @@ curl -X POST "https://backcore.azun.com.br/api/v1/produtos" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Atualiza instantaneamente a quantidade em estoque de um produto no ERP e em todos os caixas PDV conectados.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X PUT "https://backcore.azun.com.br/api/v1/produtos/265/estoque" \
-  -H "x-api-key: sk_live_suachaveaqui" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X PUT "https://backcore.azun.com.br/api/v1/produtos/265/estoque" \
+  -H "x-api-key: sk_live_SUA_CHAVE_AQUI" \
   -H "Content-Type: application/json" \
-  -d '{ "estoque": 150 }'
-                            </div>
+  -d '{ "estoque": 150 }'</code></pre></div>
                         </div>
 
                         <!-- GET /api/v1/pedidos -->
-                        <div id="endpoint-v1-pedidos-get" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-v1-pedidos-get" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -831,14 +801,12 @@ curl -X PUT "https://backcore.azun.com.br/api/v1/produtos/265/estoque" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Retorna os últimos 50 pedidos da loja com itens e endereço de entrega. Telefones e CPFs protegidos são descriptografados em tempo de execução para integrações autorizadas.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X GET "https://backcore.azun.com.br/api/v1/pedidos" \
-  -H "x-api-key: sk_live_suachaveaqui"
-                            </div>
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/v1/pedidos" \
+  -H "x-api-key: sk_live_SUA_CHAVE_AQUI"</code></pre></div>
                         </div>
 
                         <!-- PUT /api/v1/pedidos/:id/rastreio -->
-                        <div id="endpoint-v1-rastreio" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-v1-rastreio" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-put">PUT</span>
@@ -850,19 +818,17 @@ curl -X GET "https://backcore.azun.com.br/api/v1/pedidos" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Registra o código de rastreamento (Correios, Jadlog, Loggi, etc.), altera o status de entrega para 'Enviado' e dispara notificação automática no WhatsApp do cliente.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X PUT "https://backcore.azun.com.br/api/v1/pedidos/93/rastreio" \
-  -H "x-api-key: sk_live_suachaveaqui" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X PUT "https://backcore.azun.com.br/api/v1/pedidos/93/rastreio" \
+  -H "x-api-key: sk_live_SUA_CHAVE_AQUI" \
   -H "Content-Type: application/json" \
   -d '{
     "codigo_rastreio": "BR987654321AA",
     "metodo_envio": "Sedex"
-  }'
-                            </div>
+  }'</code></pre></div>
                         </div>
 
                         <!-- ROTAS V2 (publicIntegrationRoutes.js) -->
-                        <div id="endpoint-v2-pedidos" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-v2-pedidos" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -874,16 +840,14 @@ curl -X PUT "https://backcore.azun.com.br/api/v1/pedidos/93/rastreio" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Rota da API v2 que recebe a lista de produtos, calcula frete e cria o pedido oficial gerando cobrança PIX imediata.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X POST "https://backcore.azun.com.br/api/v2/pedidos" \
-  -H "x-api-key: sk_live_suachaveaqui" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X POST "https://backcore.azun.com.br/api/v2/pedidos" \
+  -H "x-api-key: sk_live_SUA_CHAVE_AQUI" \
   -H "Content-Type: application/json" \
   -d '{
     "id_cliente": 42,
     "itens": [{ "id_produto": 265, "quantidade": 2 }],
     "metodo_pagamento": "PIX"
-  }'
-                            </div>
+  }'</code></pre></div>
                         </div>
 
                     </div>
@@ -892,7 +856,7 @@ curl -X POST "https://backcore.azun.com.br/api/v2/pedidos" \
                 <!-- ==========================================================
                      SEÇÃO 5: APIS DO PDV & SINCRONIZAÇÃO HÍBRIDA
                      ========================================================== -->
-                <section id="api-pdv" class="scroll-mt-24 pt-6 border-t border-slate-200">
+                <section id="api-pdv" class="scroll-mt-24">
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider font-mono">Arquitetura Offline C++</span>
@@ -903,13 +867,13 @@ curl -X POST "https://backcore.azun.com.br/api/v2/pedidos" \
                         </span>
                     </div>
                     <p class="text-slate-600 text-sm mb-6 leading-relaxed">
-                        Estas APIs alimentam o motor nativo em C++ (<code class="font-mono font-bold">AzunPDV.exe</code>) e o serviço de sincronização (<code class="font-mono font-bold">AzunService.exe</code>), garantindo 0ms de latência no caixa mesmo sem conexão com a internet.
+                        Estas APIs alimentam o motor nativo em C++ (<code class="font-mono font-bold">AzunPDV.exe</code>) e o serviço de sincronização (<code class="font-mono font-bold">AzunService.exe</code>), para o caixa continuar vendendo mesmo sem conexão com a internet.
                     </p>
 
                     <div class="space-y-6">
 
                         <!-- Carga Sync -->
-                        <div id="endpoint-pdv-sync" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-pdv-sync" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -921,11 +885,11 @@ curl -X POST "https://backcore.azun.com.br/api/v2/pedidos" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Baixa em um único payload compactado todos os produtos com código de barras, tributação (NCM, CEST, CFOP, CSOSN), operadores com PIN criptografado, formas de pagamento e série fiscal NFC-e vinculada.
                             </p>
-                            <div class="code-pre mb-3">curl -X GET "https://backcore.azun.com.br/api/pdv/caixas/carga-sync?token=CX-0304-EC8F"</div>
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/pdv/caixas/carga-sync?token=CX-SEU-TOKEN"</code></pre></div>
                         </div>
 
                         <!-- Sync Mesas -->
-                        <div id="endpoint-pdv-mesas" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-pdv-mesas" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -937,11 +901,11 @@ curl -X POST "https://backcore.azun.com.br/api/v2/pedidos" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Rota de alta frequência utilizada pela tela de mesas do PDV para monitorar pedidos em aberto, comandas ativas, tempo de permanência e garçom responsável.
                             </p>
-                            <div class="code-pre mb-3">curl -X GET "https://backcore.azun.com.br/api/pdv/caixas/mesas?token=CX-0304-EC8F"</div>
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/pdv/caixas/mesas?token=CX-SEU-TOKEN"</code></pre></div>
                         </div>
 
                         <!-- Vincular Terminal -->
-                        <div id="endpoint-pdv-vincular" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-pdv-vincular" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -953,11 +917,9 @@ curl -X POST "https://backcore.azun.com.br/api/v2/pedidos" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Registra a máquina física na nuvem usando o código de ativação fornecido no painel admin, gerando um token exclusivo permanente.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X POST "https://backcore.azun.com.br/api/pdv/caixas/vincular" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X POST "https://backcore.azun.com.br/api/pdv/caixas/vincular" \
   -H "Content-Type: application/json" \
-  -d '{ "codigo_pareamento": "AZUN-7729-BR", "nome_maquina": "CAIXA-01-BALCAO" }'
-                            </div>
+  -d '{ "codigo_pareamento": "AZUN-7729-BR", "nome_maquina": "CAIXA-01-BALCAO" }'</code></pre></div>
                         </div>
 
                     </div>
@@ -966,7 +928,7 @@ curl -X POST "https://backcore.azun.com.br/api/pdv/caixas/vincular" \
                 <!-- ==========================================================
                      SEÇÃO 6: MOTOR FISCAL SEFAZ
                      ========================================================== -->
-                <section id="api-fiscal" class="scroll-mt-24 pt-6 border-t border-slate-200">
+                <section id="api-fiscal" class="scroll-mt-24">
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <span class="text-xs font-bold text-sky-600 uppercase tracking-wider font-mono">Automação Tributária</span>
@@ -983,7 +945,7 @@ curl -X POST "https://backcore.azun.com.br/api/pdv/caixas/vincular" \
                     <div class="space-y-6">
 
                         <!-- Emissão NFC-e 65 -->
-                        <div id="endpoint-fiscal-nfce" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-fiscal-nfce" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -995,20 +957,18 @@ curl -X POST "https://backcore.azun.com.br/api/pdv/caixas/vincular" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Converte uma venda de balcão em cupom fiscal homologado pela SEFAZ, gerando o protocolo de autorização, chave de acesso de 44 dígitos, XML assinado e link do QR Code estadual.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X POST "https://backcore.azun.com.br/api/fiscal/nfce/emitir" \
-  -H "Authorization: Bearer seu_token_jwt" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X POST "https://backcore.azun.com.br/api/fiscal/nfce/emitir" \
+  -H "Authorization: Bearer SEU_TOKEN_AQUI" \
   -H "Content-Type: application/json" \
   -d '{
     "id_pedido": 93,
     "consumidor_cpf": "12345678900",
     "forma_pagamento": "01"
-  }'
-                            </div>
+  }'</code></pre></div>
                         </div>
 
                         <!-- Emissão NF-e 55 -->
-                        <div id="endpoint-fiscal-nfe" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-fiscal-nfe" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -1020,16 +980,14 @@ curl -X POST "https://backcore.azun.com.br/api/fiscal/nfce/emitir" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Emissão para vendas B2B, devoluções, transferências entre filiais e vendas para outros estados, gerando o DANFE em PDF e XML.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X POST "https://backcore.azun.com.br/api/fiscal/nfe/emitir" \
-  -H "Authorization: Bearer seu_token_jwt" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X POST "https://backcore.azun.com.br/api/fiscal/nfe/emitir" \
+  -H "Authorization: Bearer SEU_TOKEN_AQUI" \
   -H "Content-Type: application/json" \
-  -d '{ "id_pedido": 93, "tipo_operacao": "saida" }'
-                            </div>
+  -d '{ "id_pedido": 93, "tipo_operacao": "saida" }'</code></pre></div>
                         </div>
 
                         <!-- Testar SEFAZ -->
-                        <div id="endpoint-fiscal-status" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-fiscal-status" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-get">GET</span>
@@ -1041,14 +999,12 @@ curl -X POST "https://backcore.azun.com.br/api/fiscal/nfe/emitir" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Testa a comunicação direta com os servidores da SEFAZ estadual e mede a latência em milissegundos.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X GET "https://backcore.azun.com.br/api/fiscal/testar-sefaz" \
-  -H "Authorization: Bearer seu_token_jwt"
-                            </div>
+                            <div class="code-block"><pre class="code-pre"><code>curl -X GET "https://backcore.azun.com.br/api/fiscal/testar-sefaz" \
+  -H "Authorization: Bearer SEU_TOKEN_AQUI"</code></pre></div>
                         </div>
 
                         <!-- Importar XML Entrada -->
-                        <div id="endpoint-fiscal-xml" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-fiscal-xml" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -1060,11 +1016,9 @@ curl -X GET "https://backcore.azun.com.br/api/fiscal/testar-sefaz" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Faz a leitura completa do XML da NF-e emitida pelo fornecedor, cadastra novos produtos automaticamente, atualiza o custo médio e alimenta o saldo em estoque.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X POST "https://backcore.azun.com.br/api/fiscal/entrada/importar" \
-  -H "Authorization: Bearer seu_token_jwt" \
-  -F "xml=@nota_fiscal_fornecedor.xml"
-                            </div>
+                            <div class="code-block"><pre class="code-pre"><code>curl -X POST "https://backcore.azun.com.br/api/fiscal/entrada/importar" \
+  -H "Authorization: Bearer SEU_TOKEN_AQUI" \
+  -F "xml=@nota_fiscal_fornecedor.xml"</code></pre></div>
                         </div>
 
                     </div>
@@ -1073,7 +1027,7 @@ curl -X POST "https://backcore.azun.com.br/api/fiscal/entrada/importar" \
                 <!-- ==========================================================
                      SEÇÃO 7: WEBHOOKS & NOTIFICAÇÕES
                      ========================================================== -->
-                <section id="webhooks" class="scroll-mt-24 pt-6 border-t border-slate-200">
+                <section id="webhooks" class="scroll-mt-24">
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <span class="text-xs font-bold text-purple-600 uppercase tracking-wider font-mono">Eventos em Tempo Real</span>
@@ -1090,7 +1044,7 @@ curl -X POST "https://backcore.azun.com.br/api/fiscal/entrada/importar" \
                     <div class="space-y-6">
 
                         <!-- Cadastro de Webhook -->
-                        <div id="endpoint-webhooks-config" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-webhooks-config" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -1102,19 +1056,17 @@ curl -X POST "https://backcore.azun.com.br/api/fiscal/entrada/importar" \
                             <p class="text-xs text-slate-500 mb-4">
                                 Configura o endereço HTTP da sua aplicação para receber eventos como <code class="font-mono font-bold">pedido.pago</code> ou <code class="font-mono font-bold">nfce.emitida</code>.
                             </p>
-                            <div class="code-pre mb-3">
-curl -X POST "https://backcore.azun.com.br/api/v1/webhooks/settings" \
-  -H "x-api-key: sk_live_suachaveaqui" \
+                            <div class="code-block"><pre class="code-pre"><code>curl -X POST "https://backcore.azun.com.br/api/v1/webhooks/settings" \
+  -H "x-api-key: sk_live_SUA_CHAVE_AQUI" \
   -H "Content-Type: application/json" \
   -d '{
     "url": "https://meucrm.com.br/api/azun-webhook",
     "evento": "pedido.pago"
-  }'
-                            </div>
+  }'</code></pre></div>
                         </div>
 
                         <!-- Webhooks Públicos de Gateways -->
-                        <div id="endpoint-webhooks-gateways" class="api-card p-6 scroll-mt-24">
+                        <div id="endpoint-webhooks-gateways" class="api-card p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2.5">
                                     <span class="method-badge method-post">POST</span>
@@ -1141,9 +1093,9 @@ curl -X POST "https://backcore.azun.com.br/api/v1/webhooks/settings" \
                 <!-- ==========================================================
                      SEÇÃO 8: CÓDIGOS DE RESPOSTA & STATUS
                      ========================================================== -->
-                <section id="respostas" class="scroll-mt-24 pt-6 border-t border-slate-200">
+                <section id="respostas" class="scroll-mt-24">
                     <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-                        <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600"></i>
+                        
                         <span>Códigos de Status HTTP & Resoluções</span>
                     </h2>
                     <p class="text-slate-600 text-sm mb-4">
@@ -1199,101 +1151,58 @@ curl -X POST "https://backcore.azun.com.br/api/v1/webhooks/settings" \
                         </table>
                     </div>
                 </section>
-
-            </main>
-
-        </div>
+      </div>
     </div>
+  </main>
 
-    <!-- ==========================================================================
-         RODAPÉ DA PÁGINA DE DOCUMENTAÇÃO
-         ========================================================================== -->
-    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
-                <img src="assets/images/logo.png" alt="Azun Tecnologia" class="w-8 h-8 object-contain rounded-lg">
-                <span class="text-lg font-extrabold text-white">AZUN</span>
-                <span class="text-xs text-slate-500">| Portal de APIs & Desenvolvedores</span>
-            </div>
-            <div class="flex items-center gap-6 text-xs font-semibold">
-                <a href="index.html" class="hover:text-blue-400 transition-colors">Página Inicial</a>
-                <a href="index.html#downloads" class="hover:text-blue-400 transition-colors">Downloads do PDV</a>
-                <a href="index.html#planos" class="hover:text-blue-400 transition-colors">Planos & Preços</a>
-                <a href="http://localhost:3001/login" target="_blank" class="hover:text-blue-400 transition-colors">Acessar Painel Web</a>
-            </div>
-            <div class="text-xs text-slate-600">
-                &copy; 2026 Azun Tecnologia. Todos os direitos reservados.
-            </div>
+  <!-- ===== Rodapé ===== -->
+  <footer class="site-footer">
+    <p class="footer__word" data-footer-word aria-hidden="true"><span>A</span><span>Z</span><span>U</span><span>N</span></p>
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a class="brand" href="/" aria-label="Azun, página inicial"><img src="/assets/images/logo-96.png" width="40" height="40" alt="" loading="lazy"><span class="brand__name">Azun</span></a>
+          <p>Sistema de caixa e gestão para o comércio. Feito em Manaus.</p>
         </div>
-    </footer>
-
-    <!-- Script de Busca & Interatividade -->
-    <script>
-        // Inicialização de Ícones Lucide
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
-
-        // Busca em Tempo Real na Página de API
-        const searchInput = document.getElementById('apiSearchInput');
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-                const term = e.target.value.toLowerCase().trim();
-                const cards = document.querySelectorAll('.api-card');
-                
-                cards.forEach(card => {
-                    const text = card.textContent.toLowerCase();
-                    if (!term || text.includes(term)) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        }
-
-        // Toggle da Barra Lateral no Mobile
-        const toggleBtn = document.getElementById('toggleApiMobileNav');
-        const sidebarContent = document.getElementById('apiSidebarContent');
-        const chevron = document.getElementById('apiMobileNavChevron');
-        if (toggleBtn && sidebarContent) {
-            toggleBtn.addEventListener('click', () => {
-                sidebarContent.classList.toggle('hidden');
-                if (chevron) {
-                    chevron.style.transform = sidebarContent.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
-                }
-            });
-
-            sidebarContent.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    if (window.innerWidth < 1024) {
-                        sidebarContent.classList.add('hidden');
-                        if (chevron) chevron.style.transform = 'rotate(0deg)';
-                    }
-                });
-            });
-        }
-
-        // Destaque de Link Ativo no Scroll
-        const sections = document.querySelectorAll('section[id], .api-card[id]');
-        const navLinks = document.querySelectorAll('.sidebar-link');
-
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (window.scrollY >= sectionTop - 120) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
-            });
-        });
-    </script>
+        <nav aria-label="Sistema">
+          <p class="footer__title">Sistema</p>
+          <ul class="footer__list">
+            <li><a href="/#sistema">PDV Fiscal</a></li>
+            <li><a href="/#sistema">PDV Não Fiscal</a></li>
+            <li><a href="/#dia-da-loja">Mesas e comandas</a></li>
+            <li><a href="/#dia-da-loja">Delivery e iFood</a></li>
+            <li><a href="/#planos">Planos</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Documentação">
+          <p class="footer__title">API</p>
+          <ul class="footer__list">
+            <li><a href="#intro">Introdução</a></li>
+            <li><a href="#autenticacao">Autenticação</a></li>
+            <li><a href="#webhooks">Webhooks</a></li>
+            <li><a href="#respostas">Códigos de resposta</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Empresa">
+          <p class="footer__title">Empresa</p>
+          <ul class="footer__list">
+            <li><a href="https://admin.azun.com.br" target="_blank" rel="noopener">Acessar o painel</a></li>
+            <li><a href="/downloads">Downloads</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="footer__title">Contato</p>
+          <ul class="footer__list">
+            <li><a href="https://wa.me/5592988389730?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20de%20integra%C3%A7%C3%A3o%20com%20a%20API%20da%20Azun." target="_blank" rel="noopener">WhatsApp (92) 98838-9730</a></li>
+            <li><span>Manaus - AM</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__base">
+        <p>© 2026 Azun Tecnologia. Todos os direitos reservados.</p>
+        <p>Portal de API e desenvolvedores.</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
