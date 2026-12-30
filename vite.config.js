@@ -13,7 +13,8 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         api: resolve(__dirname, 'api.html'),
-        downloads: resolve(__dirname, 'downloads.html')
+        downloads: resolve(__dirname, 'downloads.html'),
+        aprender: resolve(__dirname, 'aprender.html')
       }
     }
   },
