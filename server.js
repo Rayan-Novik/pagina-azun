@@ -314,8 +314,16 @@ const server = http.createServer((req, res) => {
   // SERVIR ARQUIVOS ESTÁTICOS & DOWNLOADS
   // =========================================================================
   let requestFile = cleanUrl === '/' || cleanUrl === '' ? '/index.html' : cleanUrl;
-  if (cleanUrl === '/api' || cleanUrl === '/docs' || cleanUrl === '/api-docs' || cleanUrl === '/desenvolvedores') {
-    requestFile = '/api.html';
+  // A API e o Aprender agora ficam no painel, só com login
+  if (['/api', '/api/', '/docs', '/api-docs', '/desenvolvedores', '/api.html'].includes(cleanUrl)) {
+    res.writeHead(302, { Location: 'https://admin.azun.com.br/admin/api-docs' });
+    res.end();
+    return;
+  }
+  if (['/aprender', '/aprender/', '/aprenda', '/academia', '/tutoriais', '/aprender.html'].includes(cleanUrl)) {
+    res.writeHead(302, { Location: 'https://admin.azun.com.br/admin/aprender' });
+    res.end();
+    return;
   }
   if (cleanUrl === '/downloads' || cleanUrl === '/download' || cleanUrl === '/baixar' || cleanUrl === '/app') {
     requestFile = '/downloads.html';

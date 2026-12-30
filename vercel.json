@@ -2,36 +2,115 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/aprender",
+      "destination": "https://admin.azun.com.br/admin/aprender",
+      "permanent": false
+    },
+    {
+      "source": "/aprender/",
+      "destination": "https://admin.azun.com.br/admin/aprender",
+      "permanent": false
+    },
+    {
+      "source": "/aprenda",
+      "destination": "https://admin.azun.com.br/admin/aprender",
+      "permanent": false
+    },
+    {
+      "source": "/academia",
+      "destination": "https://admin.azun.com.br/admin/aprender",
+      "permanent": false
+    },
+    {
+      "source": "/tutoriais",
+      "destination": "https://admin.azun.com.br/admin/aprender",
+      "permanent": false
+    },
+    {
+      "source": "/aprender.html",
+      "destination": "https://admin.azun.com.br/admin/aprender",
+      "permanent": false
+    },
+    {
+      "source": "/api",
+      "destination": "https://admin.azun.com.br/admin/api-docs",
+      "permanent": false
+    },
+    {
+      "source": "/api/",
+      "destination": "https://admin.azun.com.br/admin/api-docs",
+      "permanent": false
+    },
+    {
+      "source": "/docs",
+      "destination": "https://admin.azun.com.br/admin/api-docs",
+      "permanent": false
+    },
+    {
+      "source": "/api-docs",
+      "destination": "https://admin.azun.com.br/admin/api-docs",
+      "permanent": false
+    },
+    {
+      "source": "/desenvolvedores",
+      "destination": "https://admin.azun.com.br/admin/api-docs",
+      "permanent": false
+    },
+    {
+      "source": "/api.html",
+      "destination": "https://admin.azun.com.br/admin/api-docs",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/downloads", "destination": "/downloads.html" },
-    { "source": "/downloads/", "destination": "/downloads.html" },
-    { "source": "/download", "destination": "/downloads.html" },
-    { "source": "/baixar", "destination": "/downloads.html" },
-    { "source": "/app", "destination": "/downloads.html" },
-    { "source": "/aprender", "destination": "/aprender.html" },
-    { "source": "/aprender/", "destination": "/aprender.html" },
-    { "source": "/aprenda", "destination": "/aprender.html" },
-    { "source": "/academia", "destination": "/aprender.html" },
-    { "source": "/tutoriais", "destination": "/aprender.html" },
-    { "source": "/api", "destination": "/api.html" },
-    { "source": "/api/", "destination": "/api.html" },
-    { "source": "/docs", "destination": "/api.html" },
-    { "source": "/api-docs", "destination": "/api.html" },
-    { "source": "/desenvolvedores", "destination": "/api.html" }
+    {
+      "source": "/downloads",
+      "destination": "/downloads.html"
+    },
+    {
+      "source": "/downloads/",
+      "destination": "/downloads.html"
+    },
+    {
+      "source": "/download",
+      "destination": "/downloads.html"
+    },
+    {
+      "source": "/baixar",
+      "destination": "/downloads.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/downloads.html"
+    }
   ],
   "headers": [
     {
       "source": "/downloads/(.*)\\.apk",
       "headers": [
-        { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-        { "key": "Content-Disposition", "value": "attachment" }
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
       ]
     },
     {
       "source": "/downloads/(.*)\\.exe",
       "headers": [
-        { "key": "Content-Type", "value": "application/vnd.microsoft.portable-executable" },
-        { "key": "Content-Disposition", "value": "attachment" }
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.microsoft.portable-executable"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
       ]
     }
   ]
